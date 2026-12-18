@@ -15,24 +15,33 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 AR = ar rcs
 RM = rm -f
-INCLUDES = -I.
+INCLUDES = -I. -Ilibft
 
-SRCS = srcs/ft_printf.c srcs/ft_print_char.c srcs/ft_print_str.c
+SRCS = ft_printf.c ft_print_char.c ft_print_str.c
 OBJS = $(SRCS:.c=.o)
+
+LIBFT_DIR = libft
+LIBFT = $(LIBFT_DIR)/libft.a
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
+$(NAME): $(OBJS) $(LIBFT)
+	cp $(LIBFT) $(NAME)
 	$(AR) $(NAME) $(OBJS)
 
-srcs/%.o: srcs/%.c ft_printf.h
+$(LIBFT):
+	$(MAKE) -C $(LIBFT_DIR)
+
+%.o: %.c ft_printf.h
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
 	$(RM) $(OBJS)
+	$(MAKE) -C $(LIBFT_DIR) clean
 
 fclean: clean
 	$(RM) $(NAME)
+	$(MAKE) -C $(LIBFT_DIR) fclean
 
 re: fclean all
 
