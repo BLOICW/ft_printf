@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: lobauer <marvin@42.fr>                     +#+  +:+       +#+         #
+#    By: lobauer <lobauer@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/17 21:37:52 by lobauer           #+#    #+#              #
-#    Updated: 2026/12/17 21:53:38 by lobauer          ###   ########.fr        #
+#    Updated: 2026/12/20 22:58:55 by lobauer          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,7 +17,13 @@ AR = ar rcs
 RM = rm -f
 INCLUDES = -I. -Ilibft
 
-SRCS = ft_printf.c ft_print_char.c ft_print_str.c
+SRCS = ft_printf.c \
+       ft_print_char.c \
+       ft_print_str.c \
+       ft_print_nbr.c \
+       ft_print_unsigned.c \
+       libft/ft_itoa.c
+	   
 OBJS = $(SRCS:.c=.o)
 
 LIBFT_DIR = libft
